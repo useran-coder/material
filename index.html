@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원자재 사용현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d71920'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='700' fill='%23fff' text-anchor='middle'%3EDB%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#16284a;--muted:#64748b;--line:#e2e8f0;--line2:#cbd5e1;--accent:#2563eb;--accent-soft:#eff6ff;--navy:#1e3a5f;
   --ok:#0f766e;--warn:#b45309;--bad:#dc2626;--shadow:0 10px 30px rgba(15,23,42,.10)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;font-size:14px}
-button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"DbfNum","NanumGothic","Nanum Gothic","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:14px}
+/* v16 : 숫자·기호(, . % + − -)=맑은 고딕, 글자=나눔고딕 (홈페이지와 같은 방식, 나눔고딕 미설치 PC는 웹폰트) */
+@font-face{font-family:"DbfNum";src:local("Malgun Gothic"),local("맑은 고딕"),local("MalgunGothic");font-weight:100 500;unicode-range:U+0025,U+002B-002E,U+0030-0039,U+2212}
+@font-face{font-family:"DbfNum";src:local("Malgun Gothic Bold"),local("맑은 고딕 Bold"),local("MalgunGothicBold"),local("Malgun Gothic");font-weight:600 900;unicode-range:U+0025,U+002B-002E,U+0030-0039,U+2212}
+svg text{font-family:"DbfNum","NanumGothic","Nanum Gothic","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer}
 input,select{border:1px solid var(--line2);border-radius:8px;background:#fff;padding:7px 10px}
 input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
@@ -203,7 +208,7 @@ html:not(.au-in) body>*:not(#auGate){visibility:hidden!important}
    - 로그인: 매출분석도구·가공비 견적기와 같은 계정·같은 저장 이름(dpt_auth_*)
    - 시트를 고치면 1분 안에 자동 반영 (창으로 돌아올 때도 바로 확인)
    ═══════════════════════════════════════════════════════════ */
-var MAT_VER='v15';
+var MAT_VER='v16';
 var AU_URL_DEFAULT='https://script.google.com/macros/s/AKfycbxSlND4ZKOpxISNQMRdV2d-LA5YxXS1BDe0k2TXKq6g7Tfm6PZ1Rse3mp0Nm4ndZXZdiQ/exec';
 var AU_KEY_DEFAULT='';   /* 비밀키는 공개 저장소에 넣지 않음 — 같은 브라우저의 매출분석·견적기 설정에서 찾거나 처음 한 번 입력 */
 var AU_ROLE={admin:'관리자',uploader:'업로더',user:'일반'};
