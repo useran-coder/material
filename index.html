@@ -208,7 +208,7 @@ html:not(.au-in) body>*:not(#auGate){visibility:hidden!important}
    - 로그인: 매출분석도구·가공비 견적기와 같은 계정·같은 저장 이름(dpt_auth_*)
    - 시트를 고치면 1분 안에 자동 반영 (창으로 돌아올 때도 바로 확인)
    ═══════════════════════════════════════════════════════════ */
-var MAT_VER='v16';
+var MAT_VER='v17';
 var AU_URL_DEFAULT='https://script.google.com/macros/s/AKfycbxSlND4ZKOpxISNQMRdV2d-LA5YxXS1BDe0k2TXKq6g7Tfm6PZ1Rse3mp0Nm4ndZXZdiQ/exec';
 var AU_KEY_DEFAULT='';   /* 비밀키는 공개 저장소에 넣지 않음 — 같은 브라우저의 매출분석·견적기 설정에서 찾거나 처음 한 번 입력 */
 var AU_ROLE={admin:'관리자',uploader:'업로더',user:'일반'};
@@ -941,6 +941,12 @@ document.addEventListener('keydown',function(e){ if(e.key==='/'&&document.active
   if(document.body) place(); else document.addEventListener('DOMContentLoaded', place);
 })();
 </script>
+<script id="dbf-upd-v1">
+/* 2027-01-01 [사용자 «업데이트가 있으면 바로 새로고침 하지 말고 팝업창에서 내가 선택, 수정 내용도 표시»] 공통 팝업 bookmark/upd.js
+   수정 내용 = 이 저장소 notes.json (새 버전 올릴 때 맨 앞에 추가, 없으면 커밋 제목). 저절로 새로고침하는 코드 넣지 말 것 */
+window.dbfUpdAsk=function(o,fb){ try{ if(window.top!==window)return; }catch(_e){ return; } if(window.dbfUpd){ window.dbfUpd(o); return; }
+  var s=document.createElement('script'); s.src='https://useran-coder.github.io/bookmark/upd.js?d='+new Date().toISOString().slice(0,10); s.onload=function(){ window.dbfUpd?window.dbfUpd(o):fb&&fb(); }; s.onerror=function(){ fb&&fb(); }; document.head.appendChild(s); };
+</script>
 <script id="mat-new-version-popup">
 /* v3 · 새 버전 알림 팝업 (매출분석도구와 같은 모양)
    GitHub 주소로 연 창은 20초 뒤 한 번, 그다음 5분마다, 그리고 창으로 돌아올 때 새 버전이 있는지 확인함.
@@ -950,7 +956,8 @@ document.addEventListener('keydown',function(e){ if(e.key==='/'&&document.active
 var HERE=String(MAT_VER||''), busy=false, shownFor='';
 function bn(v){ return +(String(v||'').replace(/\D/g,''))||0; }
 function onPages(){ try{ return location.protocol==='https:'&&/\.github\.io$/i.test(location.hostname); }catch(_e){ return false; } }
-function pop(ver){
+function pop(ver){ if(window.dbfUpdAsk)window.dbfUpdAsk({ver:ver,from:HERE,repo:'material'},function(){ pop0(ver); }); else pop0(ver); }
+function pop0(ver){
   var b=document.getElementById('newVerPopMat');
   if(!b){ b=document.createElement('div'); b.id='newVerPopMat';
     b.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.28);display:flex;align-items:center;justify-content:center;padding:16px';
